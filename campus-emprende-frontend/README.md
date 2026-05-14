@@ -1,16 +1,46 @@
-# React + Vite
+# Campus Emprende Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend SPA for Campus Emprende, built with React and Vite.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19
+- Vite 8
+- Redux Toolkit
+- React Router DOM
+- Axios
+- Tailwind CSS
+- shadcn/ui
+- Radix UI
+- Vitest + Testing Library
 
-## React Compiler
+## Local setup
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Create a local `.env` file from `.env.example`:
 
-## Expanding the ESLint configuration
+```env
+VITE_API_BASE_URL=http://localhost:8080
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Install dependencies and start the development server:
+
+```bash
+pnpm install
+pnpm dev
+```
+
+## Available scripts
+
+- `pnpm dev`
+- `pnpm build`
+- `pnpm lint`
+- `pnpm preview`
+- `pnpm test`
+- `pnpm test:watch`
+- `pnpm test:coverage`
+
+## Notes
+
+- The API base URL is centralized in `src/api/client.js`.
+- Protected routes and auth-dependent flows are covered by a small Vitest baseline.
+- The current repository still carries inherited lint warnings from the original project base. They do not block CI, but they remain part of the known cleanup backlog.

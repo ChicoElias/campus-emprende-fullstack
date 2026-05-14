@@ -1,123 +1,215 @@
 # Campus Emprende
 
-## Descripcion
-Campus Emprende es una plataforma web orientada a la comunidad estudiantil para formalizar servicios entre estudiantes y convertir actividad real en evidencia profesional verificable. No es un marketplace abierto, no procesa pagos y no crea relacion laboral.
+Campus Emprende is a fullstack web application for the student community. It formalizes service publishing, request handling, reviews, comments, moderation, and traceability so student work can be presented as verifiable experience in an academic setting.
 
-## Objetivo
-Registrar, moderar y dar trazabilidad a servicios estudiantiles para que el trabajo realizado pueda presentarse como experiencia verificable dentro del contexto academico.
+This repository is based on a collaborative academic project. The current release branch also includes a personal technical hardening pass by **Elias Delgado Manriquez** to make the codebase safer, more testable, easier to run locally, and suitable for portfolio review without hiding its original context.
 
-## Reglas del producto
-- No se manejan pagos dentro del MVP.
-- El alcance se limita a comunidad estudiantil.
-- La seguridad base usa JWT y Spring Security.
-- La validacion de cuenta se apoya en correo electronico.
-- La aprobacion y moderacion administrativa forman parte del flujo.
+## Problem solved
 
-## Estado funcional real
-El MVP cuenta con modulos funcionales de autenticacion, verificacion de correo, perfil, servicios, reviews y comentarios. Los modulos de solicitudes, reportes y administracion se encuentran parcialmente implementados y documentados como estado de avance EV2. OAuth2 permanece en desarrollo.
+Student services are often managed informally through chat groups or direct messages. That creates poor traceability, weak moderation, and little reliable evidence of completed work. Campus Emprende addresses that gap with a role-based platform focused on visibility, moderation, and technical auditability.
 
-| Modulo | Estado |
+## Current status
+
+The MVP includes functional modules for authentication, email verification, profile management, service publishing, reviews, and comments. Service requests, reports, and admin flows are partially implemented. OAuth2 login remains in progress.
+
+| Module | Status |
 |---|---|
-| Auth | Funcional |
-| Email Verification | Funcional |
-| Profile | Funcional |
-| ServiceListing | Funcional |
-| ServiceRequest | Parcial |
-| Review | Funcional |
-| Comment | Funcional |
-| Report | Parcial |
-| Admin | Parcial |
-| OAuth2 Google/GitHub | En desarrollo |
+| Auth | Functional |
+| Email Verification | Functional |
+| Profile | Functional |
+| ServiceListing | Functional |
+| ServiceRequest | Partial |
+| Review | Functional |
+| Comment | Functional |
+| Report | Partial |
+| Admin | Partial |
+| OAuth2 Google/GitHub | In progress |
 
-## Stack tecnico
-- Backend: Java 21, Spring Boot 3.3.5, Spring Security, JPA, Swagger, Java Mail Sender, JWT, PostgreSQL.
-- Frontend: React 19, Vite, Redux Toolkit, React Router DOM, Axios, Tailwind, shadcn/ui, Radix, Sonner.
-- CI: GitHub Actions.
+## Main features
 
-## Arquitectura
-- Estilo: monolito modular con frontend SPA separado.
-- Backend: Controller -> Service -> Repository -> PostgreSQL.
-- Frontend: rutas React, store Redux, cliente Axios centralizado por entorno.
+- User registration, login, email verification, password recovery, and JWT-based session flow
+- Student profile view and update
+- Service publishing, listing, detail, update, and delete
+- Reviews and comments linked to the service experience
+- Basic reporting and moderation flows
+- Swagger/OpenAPI exposure for backend inspection
+- Environment-based configuration for backend and frontend
+- Backend and frontend test baseline with GitHub Actions validation
 
-## Estructura del repo
-- `Campus-Emprende/`: backend Spring Boot.
-- `campus-emprende-frontend/`: frontend React.
-- `docs/`: lineamientos tecnicos y colaboracion.
-- `Entrega_EV2_TPY1101_Grupo8/`: estructura exportable de entrega EV2.
+## Product scope
 
-## Instalacion backend
-1. Configurar `JAVA_HOME` a Java 21.
-2. Revisar `Campus-Emprende/src/main/resources/application-example.yaml`.
-3. Exportar variables de entorno requeridas.
-4. Ejecutar `cd Campus-Emprende` y luego `./mvnw spring-boot:run` en Linux/macOS o `.\mvnw.cmd spring-boot:run` en Windows.
+- No payments are processed inside the MVP
+- The platform is limited to the student community context
+- The application does not create an employment relationship
+- Admin moderation is part of the operating model
 
-## Instalacion frontend
-1. Revisar `campus-emprende-frontend/.env.example`.
-2. Ejecutar `cd campus-emprende-frontend`.
-3. Ejecutar `pnpm install`.
-4. Ejecutar `pnpm dev`.
+## Tech stack
 
-## Variables de entorno
-Backend:
+**Backend**
+- Java 21
+- Spring Boot 3.3.5
+- Spring Security
+- Spring Data JPA
+- JWT
+- Java Mail Sender
+- PostgreSQL
+- H2 for test profile
+- Springdoc OpenAPI
+
+**Frontend**
+- React 19
+- Vite
+- Redux Toolkit
+- React Router DOM
+- Axios
+- Tailwind CSS
+- shadcn/ui
+- Radix UI
+- Vitest + Testing Library
+
+**Tooling**
+- Maven Wrapper
+- pnpm
+- GitHub Actions
+
+## Architecture overview
+
+- Modular monolith backend with layered architecture: `Controller -> Service -> Repository -> PostgreSQL`
+- SPA frontend with centralized API client and route-based navigation
+- JWT-based protected endpoints with environment-driven security configuration
+- Separate academic evidence and technical documentation to preserve project traceability
+
+## Repository structure
+
+```text
+Campus-Emprende/              Spring Boot backend
+campus-emprende-frontend/     React + Vite frontend
+docs/                         Technical notes and contribution guidance
+Entrega_EV2_TPY1101_Grupo8/   Academic delivery, evidence, QA, and management
+```
+
+## Environment variables
+
+**Backend**
 - `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USERNAME`, `DB_PASSWORD`
 - `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`
 - `JWT_SECRET`, `JWT_EXPIRATION_MS`
 - `OAUTH_GITHUB_CLIENT_ID`, `OAUTH_GITHUB_CLIENT_SECRET`
 - `FRONTEND_BASE_URL`, `APP_CORS_ALLOWED_ORIGINS`
+- `APP_BOOTSTRAP_ADMIN_ENABLED`, `APP_BOOTSTRAP_ADMIN_EMAIL`, `APP_BOOTSTRAP_ADMIN_PASSWORD`, `APP_BOOTSTRAP_ADMIN_FULL_NAME`
 
-Frontend:
+**Frontend**
 - `VITE_API_BASE_URL`
 
-## Ejecucion local
-- Backend: `http://localhost:8080`
+Safe examples are available in:
+- `Campus-Emprende/src/main/resources/application-example.yaml`
+- `campus-emprende-frontend/.env.example`
+
+## Backend setup
+
+1. Install Java 21.
+2. Review `Campus-Emprende/src/main/resources/application-example.yaml`.
+3. Export the required environment variables.
+4. Start the backend from `Campus-Emprende/`.
+
+Windows:
+
+```powershell
+$env:JAVA_HOME="C:\Program Files\Java\jdk-21.0.10"
+cd Campus-Emprende
+.\mvnw.cmd spring-boot:run
+```
+
+Linux/macOS:
+
+```bash
+cd Campus-Emprende
+./mvnw spring-boot:run
+```
+
+## Frontend setup
+
+1. Copy `campus-emprende-frontend/.env.example` to `.env`.
+2. Install dependencies from `campus-emprende-frontend/`.
+3. Start the Vite development server.
+
+```bash
+cd campus-emprende-frontend
+pnpm install
+pnpm dev
+```
+
+## Local URLs
+
 - Frontend: `http://localhost:5173`
-- Swagger: `http://localhost:8080/swagger-ui.html`
+- Backend: `http://localhost:8080`
+- Swagger UI: `http://localhost:8080/swagger-ui.html`
 
-## Ambiente de pruebas
-- Backend: perfil `test` con `application-test.yaml` y H2 en memoria.
-- Frontend: Vitest con `jsdom`.
+## Running tests
 
-## Testing
-- Backend: `.\mvnw.cmd test` con `JAVA_HOME` apuntando a Java 21.
-- Frontend: `pnpm lint`, `pnpm build`, `pnpm test`.
+**Backend**
 
-## CI
-Existe workflow en `.github/workflows/ci.yml` con validacion backend y frontend en `push` y `pull_request` hacia `main`.
+```powershell
+$env:JAVA_HOME="C:\Program Files\Java\jdk-21.0.10"
+cd Campus-Emprende
+.\mvnw.cmd test
+.\mvnw.cmd clean verify
+```
 
-## Seguridad
-- Secretos retirados de configuracion versionada.
-- JWT parametrizado por entorno.
-- CORS configurable sin `*` con credenciales.
-- DTO de respuesta de usuario sin password.
-- Errores globales consistentes sin stacktrace expuesto.
+**Frontend**
 
-## Flujos principales
-1. Registro de usuario.
-2. Verificacion por correo.
-3. Inicio de sesion con JWT.
-4. Creacion y visualizacion de servicios.
-5. Solicitud, review, comentario y reporte.
-6. Visualizacion administrativa basica.
+```bash
+cd campus-emprende-frontend
+pnpm install --frozen-lockfile
+pnpm lint
+pnpm build
+pnpm test
+```
 
-## Caminos alternativos
-- Registro con correo ya usado, password invalida o token vencido.
-- Login con credenciales incorrectas, cuenta no verificada o backend no disponible.
-- Servicio con datos incompletos, rechazo administrativo o no disponibilidad.
-- Solicitudes duplicadas, canceladas o sin respuesta.
-- Acceso sin token, con token expirado o con rol insuficiente.
+Validated results on this branch:
+- Backend: `14` tests passing
+- Frontend: `8` tests passing
+- Frontend lint: passes with `28` inherited warnings and `0` errors
 
-## Evidencia web requerida
-La lista base y el estado de cada captura estan en `Entrega_EV2_TPY1101_Grupo8/Documentacion/Evidencias_Web/`. Las imagenes faltantes permanecen en control como `Requiere captura` hasta que existan archivos reales.
+## CI/CD
 
-## Estructura de entrega EV2
-La carpeta `Entrega_EV2_TPY1101_Grupo8/` contiene las secciones `Documentacion`, `Producto` y `Gestion` con fuentes exportables en Markdown y CSV.
+`.github/workflows/ci.yml` validates:
+- backend tests on Java 21
+- frontend install, lint, build, and test on Node 22 with pnpm
 
-## Aportes por integrante
-- Elias Delgado: hardening tecnico, retiro de secretos, configuracion por entorno, refactor cliente API, validaciones, errores globales, pruebas base, CI, documentacion EV2, caminos alternativos, evidencia y estructura de entrega.
-- Alcido/Alcindo: base inicial, estructura funcional principal, desarrollo inicial del producto y explicacion tecnica del avance para preparar evidencias.
+There is no deployment workflow yet. CI is currently focused on validation quality gates.
 
-## Proximos pasos
-- Capturar evidencia web real desde la aplicacion corriendo.
-- Cerrar brechas parciales de solicitudes, reportes y administracion.
-- Definir estrategia final de despliegue y observabilidad.
-- Completar OAuth2 y endurecimiento adicional para produccion.
+## Security and configuration
+
+- Versioned secrets were removed from runtime configuration
+- JWT secret and expiration are environment-driven
+- CORS is configured by environment instead of a permissive wildcard with credentials
+- `UserDTO` does not expose passwords
+- Validation errors and backend exceptions are normalized through a global handler
+- Frontend API access is centralized in `campus-emprende-frontend/src/api/client.js`
+
+## Academic documentation and evidence
+
+The academic delivery remains part of the repository on purpose. It documents EV2 design decisions, QA, presentation material, evidence planning, project control, and risk tracking.
+
+Key paths:
+- `Entrega_EV2_TPY1101_Grupo8/`
+- `COMO_EJECUTAR.md`
+- `DISENO_DEL_SISTEMA.md`
+- `docs/TECHNICAL_AUDIT.md`
+
+Visual evidence is tracked honestly. Missing screenshots remain marked as pending capture until real files are produced.
+
+## Roadmap
+
+- Complete ServiceRequest, Report, and Admin flows
+- Finish OAuth2 integration
+- Reduce inherited frontend lint warnings
+- Improve chunk splitting for the frontend production bundle
+- Define deployment, observability, and production hardening strategy
+
+## Author and origin
+
+**Personal release preparation:** Elias Delgado Manriquez  
+**Project origin:** collaborative academic project developed for TPY1101  
+**Collaborative base acknowledged:** original team implementation and EV2 evidence remain preserved in the repository history and documentation
