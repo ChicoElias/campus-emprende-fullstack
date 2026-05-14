@@ -1,9 +1,12 @@
 .env
+.env.*
 *.env
+!.env.example
 application-local.yaml
 application-dev-local.yaml
 application-prod.yaml
 target/
+build/
 logs/
 *.log
 node_modules/
