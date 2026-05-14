@@ -162,6 +162,8 @@ Backend:
 
 Frontend:
 - `VITE_API_BASE_URL`
+- `VITE_CLOUDINARY_CLOUD_NAME`
+- `VITE_CLOUDINARY_UPLOAD_PRESET`
 
 Archivos de referencia:
 - `Campus-Emprende/src/main/resources/application-example.yaml`

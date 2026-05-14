@@ -21,6 +21,8 @@ Crear `campus-emprende-frontend/.env` desde `.env.example`:
 
 ```env
 VITE_API_BASE_URL=http://localhost:8080
+VITE_CLOUDINARY_CLOUD_NAME=change-me
+VITE_CLOUDINARY_UPLOAD_PRESET=change-me
 ```
 
 Instalar dependencias y levantar el servidor:
@@ -64,6 +66,8 @@ Responsabilidades principales:
 - adjuntar JWT desde `localStorage` cuando corresponde;
 - permitir `skipAuth` para endpoints publicos;
 - entregar mensajes de error reutilizables mediante `getApiErrorMessage`.
+
+La carga de imagenes usa variables `VITE_CLOUDINARY_CLOUD_NAME` y `VITE_CLOUDINARY_UPLOAD_PRESET`. No se deben versionar credenciales privadas ni presets sensibles.
 
 ## Alcance
 
