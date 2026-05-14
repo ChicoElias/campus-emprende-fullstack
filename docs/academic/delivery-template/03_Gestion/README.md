@@ -11,4 +11,4 @@ Esta carpeta contiene documentos de gestion para EP2.
 
 ## Referencias complementarias
 
-La gestion historica de EV2 tambien se conserva en `../../Entrega_EV2_TPY1101_Grupo8/Gestion/`.
+La gestión histórica de EV2 también se conserva en `../../evidence/ev2/Entrega_EV2_TPY1101_Grupo8/Gestion/`.

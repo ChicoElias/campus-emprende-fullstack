@@ -80,7 +80,7 @@ Frase de exposicion: "Los riesgos pendientes estan documentados y priorizados."
 ## 12. Evidencia academica
 
 Objetivo: ubicar carpetas de entrega.  
-Contenido: `docs/academic`, `docs/diagrams`, `EP_TPY1101_GRUPO_SECCION`.  
+Contenido: `docs/academic`, `docs/diagrams`, `docs/academic/delivery-template`.  
 Visual recomendado: arbol de carpetas.  
 Frase de exposicion: "La entrega queda ordenada para informe, producto y gestion."
 

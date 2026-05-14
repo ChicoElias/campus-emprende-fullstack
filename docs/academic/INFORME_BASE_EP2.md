@@ -12,7 +12,7 @@
 - Grupo: [Grupo]
 - Seccion: [Seccion]
 - Integrantes: [Nombres completos]
-- Release personal: Elias Delgado Manriquez
+- Release personal: Elías Delgado Manríquez
 - Repositorio personal destino: `ChicoElias/campus-emprende-fullstack`
 
 ## Indice
@@ -225,5 +225,5 @@ Campus Emprende presenta un avance defendible para EP2: codigo fullstack, prueba
 
 - `docs/diagrams/`
 - `docs/academic/`
-- `Entrega_EV2_TPY1101_Grupo8/`
-- `EP_TPY1101_GRUPO_SECCION/`
+- `docs/academic/evidence/ev2/Entrega_EV2_TPY1101_Grupo8/`
+- `docs/academic/delivery-template/`

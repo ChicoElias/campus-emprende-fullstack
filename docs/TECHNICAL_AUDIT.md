@@ -47,9 +47,9 @@ La auditoria tecnica EV2 detecto exposicion de secretos, configuracion fija de s
 
 | Area | Cambio | Responsable | Evidencia |
 |---|---|---|---|
-| Seguridad | Secretos retirados y JWT por entorno | Elias Delgado | `Campus-Emprende/src/main/resources/application.yaml` |
-| Backend | Validacion y errores consistentes | Elias Delgado | tests backend y `GlobalExceptionHandler` |
-| Frontend | Cliente API por entorno | Elias Delgado | `campus-emprende-frontend/src/api/client.js` |
-| Calidad | Base de tests | Elias Delgado | suites JUnit/Vitest |
-| Integracion | CI fullstack | Elias Delgado | `.github/workflows/ci.yml` |
-| Entrega EV2 | Estructura documental | Elias Delgado | `Entrega_EV2_TPY1101_Grupo8/` |
+| Seguridad | Secretos retirados y JWT por entorno | Elías Delgado | `Campus-Emprende/src/main/resources/application.yaml` |
+| Backend | Validación y errores consistentes | Elías Delgado | tests backend y `GlobalExceptionHandler` |
+| Frontend | Cliente API por entorno | Elías Delgado | `campus-emprende-frontend/src/api/client.js` |
+| Calidad | Base de tests | Elías Delgado | suites JUnit/Vitest |
+| Integración | CI fullstack | Elías Delgado | `.github/workflows/ci.yml` |
+| Entrega EV2 | Estructura documental | Elías Delgado | `docs/academic/evidence/ev2/Entrega_EV2_TPY1101_Grupo8/` |

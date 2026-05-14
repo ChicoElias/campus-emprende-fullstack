@@ -28,4 +28,4 @@ Incluye:
 
 ## Documentacion historica EV2
 
-Se conserva en `../../Entrega_EV2_TPY1101_Grupo8/`.
+Se conserva en `../../evidence/ev2/Entrega_EV2_TPY1101_Grupo8/`.

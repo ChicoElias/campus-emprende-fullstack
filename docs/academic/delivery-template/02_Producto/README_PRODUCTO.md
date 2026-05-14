@@ -39,6 +39,6 @@ Ruta: `../../.github/workflows/ci.yml`
 ## Scripts y respaldo
 
 Procedimientos historicos EV2:
-- `../../Entrega_EV2_TPY1101_Grupo8/Producto/Scripts_BD/backup_postgresql.md`
-- `../../Entrega_EV2_TPY1101_Grupo8/Producto/Scripts_BD/restore_testing.md`
-- `../../Entrega_EV2_TPY1101_Grupo8/Producto/Scripts_BD/datos_prueba.sql`
+- `../../evidence/ev2/Entrega_EV2_TPY1101_Grupo8/Producto/Scripts_BD/backup_postgresql.md`
+- `../../evidence/ev2/Entrega_EV2_TPY1101_Grupo8/Producto/Scripts_BD/restore_testing.md`
+- `../../evidence/ev2/Entrega_EV2_TPY1101_Grupo8/Producto/Scripts_BD/datos_prueba.sql`

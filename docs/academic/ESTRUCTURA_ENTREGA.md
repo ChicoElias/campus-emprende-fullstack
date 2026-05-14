@@ -1,6 +1,6 @@
 # Estructura de Entrega EP2
 
-La entrega por link puede organizarse desde la carpeta `EP_TPY1101_GRUPO_SECCION/`.
+La plantilla de entrega por link puede organizarse desde `docs/academic/delivery-template/`.
 
 ## 01_Documentacion
 

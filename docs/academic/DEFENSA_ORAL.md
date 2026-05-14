@@ -6,10 +6,10 @@
 |---:|---|---|
 | 0-3 min | Presentacion y problema | Equipo |
 | 3-6 min | Solucion y alcance MVP | Equipo |
-| 6-10 min | Arquitectura fullstack | Elias Delgado Manriquez |
-| 10-14 min | Seguridad y configuracion | Elias Delgado Manriquez |
+| 6-10 min | Arquitectura fullstack | Elías Delgado Manríquez |
+| 10-14 min | Seguridad y configuracion | Elías Delgado Manríquez |
 | 14-18 min | Estado funcional y demo guiada | Equipo |
-| 18-22 min | Ambiente de pruebas y CI/CD | Elias Delgado Manriquez |
+| 18-22 min | Ambiente de pruebas y CI/CD | Elías Delgado Manríquez |
 | 22-25 min | KPI, riesgos y gestion | Equipo |
 | 25-28 min | Roadmap y pendientes reales | Equipo |
 | 28-30 min | Cierre y conclusiones | Equipo |
@@ -27,7 +27,7 @@
 | Que significa 28 warnings? | Son warnings heredados de lint, no errores. El pipeline pasa, pero quedan como deuda tecnica menor. |
 | Cumple Ley 21.719? | No se declara cumplimiento completo. Hay alineacion inicial con principios de seguridad, finalidad y minimizacion. |
 | Que falta para produccion? | Despliegue, observabilidad, privacidad formal, OAuth2 cerrado, modulos parciales terminados y pruebas E2E. |
-| Que aporta Elias? | Hardening tecnico, configuracion segura, pruebas, CI/CD, documentacion y preparacion de release. |
+| Que aporta Elías? | Hardening técnico, configuración segura, pruebas, CI/CD, documentación y preparación de release. |
 
 ## Mensajes clave
 

@@ -11,7 +11,7 @@ Esta carpeta referencia la documentacion preparada para EP2.
 - Checklist rubrica: `../../docs/academic/CHECKLIST_RUBRICA_EP2.md`
 - Diagramas: `../../docs/diagrams/`
 - Diseno del sistema: `../../DISENO_DEL_SISTEMA.md`
-- Evidencia EV2 previa: `../../Entrega_EV2_TPY1101_Grupo8/Documentacion/`
+- Evidencia EV2 previa: `../../evidence/ev2/Entrega_EV2_TPY1101_Grupo8/Documentacion/`
 
 ## Nota de evidencia
 
