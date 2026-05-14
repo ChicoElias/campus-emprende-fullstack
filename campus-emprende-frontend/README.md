@@ -1,6 +1,6 @@
 # Campus Emprende Frontend
 
-Frontend SPA for Campus Emprende, built with React and Vite.
+Aplicacion SPA de Campus Emprende construida con React y Vite. Consume la API REST del backend Spring Boot mediante un cliente Axios centralizado.
 
 ## Stack
 
@@ -13,34 +13,58 @@ Frontend SPA for Campus Emprende, built with React and Vite.
 - shadcn/ui
 - Radix UI
 - Vitest + Testing Library
+- pnpm 10.22.0
 
-## Local setup
+## Configuracion local
 
-Create a local `.env` file from `.env.example`:
+Crear `campus-emprende-frontend/.env` desde `.env.example`:
 
 ```env
 VITE_API_BASE_URL=http://localhost:8080
 ```
 
-Install dependencies and start the development server:
+Instalar dependencias y levantar el servidor:
 
-```bash
-pnpm install
-pnpm dev
+```powershell
+corepack prepare pnpm@10.22.0 --activate
+corepack pnpm install
+corepack pnpm dev
 ```
 
-## Available scripts
+## Scripts reales
 
-- `pnpm dev`
-- `pnpm build`
-- `pnpm lint`
-- `pnpm preview`
-- `pnpm test`
-- `pnpm test:watch`
-- `pnpm test:coverage`
+- `corepack pnpm dev`
+- `corepack pnpm build`
+- `corepack pnpm lint`
+- `corepack pnpm preview`
+- `corepack pnpm test`
+- `corepack pnpm test:watch`
+- `corepack pnpm test:coverage`
 
-## Notes
+## Validacion
 
-- The API base URL is centralized in `src/api/client.js`.
-- Protected routes and auth-dependent flows are covered by a small Vitest baseline.
-- The current repository still carries inherited lint warnings from the original project base. They do not block CI, but they remain part of the known cleanup backlog.
+```powershell
+corepack pnpm install --frozen-lockfile
+corepack pnpm lint
+corepack pnpm build
+corepack pnpm test
+```
+
+Estado conocido de esta rama:
+- `lint`: 0 errores y 28 warnings heredados.
+- `build`: OK.
+- `test`: 8 tests OK.
+
+## Cliente API
+
+El acceso HTTP esta centralizado en `src/api/client.js`.
+
+Responsabilidades principales:
+- leer `VITE_API_BASE_URL`;
+- adjuntar JWT desde `localStorage` cuando corresponde;
+- permitir `skipAuth` para endpoints publicos;
+- entregar mensajes de error reutilizables mediante `getApiErrorMessage`.
+
+## Alcance
+
+El frontend tiene pantallas para autenticacion, dashboard, perfil, servicios, solicitudes, reviews, comentarios, reportes y administracion. Los modulos de solicitudes, reportes y administracion se mantienen como parciales segun el estado funcional del MVP.
